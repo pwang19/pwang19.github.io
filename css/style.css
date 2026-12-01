@@ -95,9 +95,18 @@ nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
 .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
 .links span { font-size: 14px; }
 
-/* Lab notebook: entries */
-.entries { margin-top: 12px; }
+/* Lab notebook: log of entries, area and status in a mono gutter */
+.log { list-style: none; padding: 0; margin: 32px 0 0; border-top: 1px solid var(--line); }
+.entry { display: grid; grid-template-columns: 11rem 1fr; gap: 4px 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.gutter { margin: 0; padding-top: 3px; font-family: var(--mono); font-size: 12px; display: flex; flex-direction: column; gap: 2px; }
+.area { text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
 .status { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.entry h2 { font-size: 17px; margin: 0 0 4px; }
+.entry .body > p { margin: 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 560px) {
+  .entry { grid-template-columns: 1fr; }
+  .gutter { flex-direction: row; gap: 10px; padding-top: 0; }
+}
 
 /* Footer */
 footer { border-top: 1px solid var(--line); }

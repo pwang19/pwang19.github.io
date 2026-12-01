@@ -186,37 +186,55 @@
     <h1>Lab notebook</h1>
     <p class="lede">I'm a nerd. I have a science background, and since I couldn't use my biology degree for research, I now use it for cooking. I also like to tinker and build things and spend time outdoors.</p>
 
-    <h2>Kitchen</h2>
-    <article class="card">
-      <h3>Chili crisp</h3>
-      <p>My friends love my chili crisp, but the secret is that I used Sohla El-Waylly's <a href="https://www.seriouseats.com/homemade-spicy-chili-crisp">recipe on Serious Eats</a>. I've made several adaptations for different tastes.</p>
-      <fieldset class="branches">
-        <legend>Branch</legend>
-        <input type="radio" name="branch" id="b-main" value="main" checked><label for="b-main">main</label>
-        <input type="radio" name="branch" id="b-nut-free" value="nut-free"><label for="b-nut-free">nut-free</label>
-        <input type="radio" name="branch" id="b-extra-spicy" value="extra-spicy"><label for="b-extra-spicy">extra-spicy</label>
-        <input type="radio" name="branch" id="b-mild-mala" value="mild-mala"><label for="b-mild-mala">mild-mala</label>
-      </fieldset>
-      <div aria-live="polite">
-        <p class="diff-title" id="branch-title"></p>
-        <p class="diff-note" id="branch-note"></p>
-        <ul class="diff" id="branch-diff"></ul>
-      </div>
-    </article>
-    <div class="grid entries">
-      <article class="card"><h3>The dinner table</h3><p>I love cooking for my family and friends, and often invite them over.</p><span class="status">ongoing</span></article>
-    </div>
-
-    <h2>Workshop</h2>
-    <div class="grid">
-      <article class="card"><h3>3D printing</h3><p>Useful things, toys and trinkets for my kids. For example, I've made medals for a kids' "Bible Olympics."</p><span class="status">ongoing</span></article>
-      <article class="card"><h3>LittleGoggles</h3><p>Screen-free activity books for little adventurers: printable mazes, puzzles and drawing pages for ages 4–6, sold on <a href="https://www.etsy.com/shop/LittleGoggles">my Etsy shop</a>. I generate many of the puzzle pages with small scripts that check each one is solvable.</p><span class="status">ongoing</span></article>
-    </div>
-
-    <h2>Outdoors</h2>
-    <div class="grid">
-      <article class="card"><h3>The Enchantments in a day</h3><p>About 22 miles round trip through <a href="https://www.wta.org/go-hiking/hikes/enchantment-lakes">the Enchantments</a>, done in a single day with friends.</p><span class="status">completed Aug 20, 2025</span></article>
-    </div>
+    <ol class="log">
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Kitchen</span> <span class="status">ongoing</span></p>
+        <div class="body">
+          <h2>Chili crisp</h2>
+          <p>My friends love my chili crisp, but the secret is that I used Sohla El-Waylly's <a href="https://www.seriouseats.com/homemade-spicy-chili-crisp">recipe on Serious Eats</a>. I've made several adaptations for different tastes.</p>
+          <fieldset class="branches">
+            <legend>Branch</legend>
+            <input type="radio" name="branch" id="b-main" value="main" checked><label for="b-main">main</label>
+            <input type="radio" name="branch" id="b-nut-free" value="nut-free"><label for="b-nut-free">nut-free</label>
+            <input type="radio" name="branch" id="b-extra-spicy" value="extra-spicy"><label for="b-extra-spicy">extra-spicy</label>
+            <input type="radio" name="branch" id="b-mild-mala" value="mild-mala"><label for="b-mild-mala">mild-mala</label>
+          </fieldset>
+          <div aria-live="polite">
+            <p class="diff-title" id="branch-title"></p>
+            <p class="diff-note" id="branch-note"></p>
+            <ul class="diff" id="branch-diff"></ul>
+          </div>
+        </div>
+      </article></li>
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Kitchen</span> <span class="status">ongoing</span></p>
+        <div class="body">
+          <h2>The dinner table</h2>
+          <p>I love cooking for my family and friends, and often invite them over.</p>
+        </div>
+      </article></li>
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Workshop</span> <span class="status">ongoing</span></p>
+        <div class="body">
+          <h2>3D printing</h2>
+          <p>Useful things, toys and trinkets for my kids. For example, I've made medals for a kids' "Bible Olympics."</p>
+        </div>
+      </article></li>
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Workshop</span> <span class="status">ongoing</span></p>
+        <div class="body">
+          <h2>LittleGoggles</h2>
+          <p>Screen-free activity books for little adventurers: printable mazes, puzzles and drawing pages for ages 4–6, sold on <a href="https://www.etsy.com/shop/LittleGoggles">my Etsy shop</a>. I generate many of the puzzle pages with small scripts that check each one is solvable.</p>
+        </div>
+      </article></li>
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Outdoors</span> <span class="status">completed Aug 20, 2025</span></p>
+        <div class="body">
+          <h2>The Enchantments in a day</h2>
+          <p>About 22 miles round trip through <a href="https://www.wta.org/go-hiking/hikes/enchantment-lakes">the Enchantments</a>, done in a single day with friends.</p>
+        </div>
+      </article></li>
+    </ol>
   </section>
 
 </main>

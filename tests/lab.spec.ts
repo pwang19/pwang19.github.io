@@ -44,8 +44,11 @@ test('chili crisp links to the Serious Eats recipe', async ({ page }) => {
   );
 });
 
-test('entries are grouped by theme, each with its status', async ({ page }) => {
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Kitchen', 'Workshop', 'Outdoors']);
+test('every entry shows its area and status', async ({ page }) => {
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+    'Chili crisp', 'The dinner table', '3D printing', 'LittleGoggles', 'The Enchantments in a day',
+  ]);
+  await expect(page.locator('.entry .area')).toHaveText(['Kitchen', 'Kitchen', 'Workshop', 'Workshop', 'Outdoors']);
 
   const hike = page.getByRole('article').filter({ hasText: 'The Enchantments in a day' });
   await expect(hike.locator('.status')).toHaveText('completed Aug 20, 2025');
@@ -54,7 +57,7 @@ test('entries are grouped by theme, each with its status', async ({ page }) => {
     'https://www.wta.org/go-hiking/hikes/enchantment-lakes',
   );
 
-  for (const name of ['The dinner table', '3D printing', 'LittleGoggles']) {
+  for (const name of ['Chili crisp', 'The dinner table', '3D printing', 'LittleGoggles']) {
     await expect(page.getByRole('article').filter({ hasText: name }).locator('.status')).toHaveText('ongoing');
   }
 });
