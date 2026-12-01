@@ -12,6 +12,7 @@ test('lists each project', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 3 })).toHaveText([
     'ListApp',
     'Places',
+    'VoiceText',
     'saucedemo-playwright',
     'Runtime analyzer (demo)',
     'This site',
@@ -29,6 +30,12 @@ test('Places links only to its code, since the app is private', async ({ page })
   await expect(places.getByRole('link')).toHaveCount(1);
   await expect(places.getByRole('link', { name: 'Code' })).toHaveAttribute('href', 'https://github.com/pwang19/places');
   await expect(places).toContainText('private to a group of friends');
+});
+
+test('VoiceText links only to its code', async ({ page }) => {
+  const voicetext = card(page, 'VoiceText');
+  await expect(voicetext.getByRole('link')).toHaveCount(1);
+  await expect(voicetext.getByRole('link', { name: 'Code' })).toHaveAttribute('href', 'https://github.com/pwang19/voice-to-text');
 });
 
 test('home links through to all projects', async ({ page }) => {

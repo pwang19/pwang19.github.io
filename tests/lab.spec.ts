@@ -54,7 +54,14 @@ test('entries are grouped by theme, each with its status', async ({ page }) => {
     'https://www.wta.org/go-hiking/hikes/enchantment-lakes',
   );
 
-  for (const name of ['The dinner table', '3D printing']) {
+  for (const name of ['The dinner table', '3D printing', 'LittleGoggles']) {
     await expect(page.getByRole('article').filter({ hasText: name }).locator('.status')).toHaveText('ongoing');
   }
+});
+
+test('LittleGoggles links to the Etsy shop', async ({ page }) => {
+  await expect(page.getByRole('link', { name: 'my Etsy shop' })).toHaveAttribute(
+    'href',
+    'https://www.etsy.com/shop/LittleGoggles',
+  );
 });
