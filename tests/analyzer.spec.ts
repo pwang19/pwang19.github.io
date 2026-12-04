@@ -71,7 +71,7 @@ test('home and projects link to the demo', async ({ page }) => {
   await page.getByRole('link', { name: 'Try a mini version →' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Runtime analyzer');
   await page.goto('/#projects');
-  await page.getByRole('link', { name: 'Try it' }).click();
+  await page.getByRole('article').filter({ hasText: 'Runtime analyzer (demo)' }).getByRole('link', { name: 'Try it' }).click();
   await expect(page).toHaveURL(/#analyzer$/);
 });
 

@@ -15,6 +15,7 @@ test('lists each project', async ({ page }) => {
     'VoiceText',
     'saucedemo-playwright',
     'Runtime analyzer (demo)',
+    'LittleGoggles puzzles (demo)',
     'This site',
   ]);
 });
@@ -43,4 +44,12 @@ test('home links through to all projects', async ({ page }) => {
   await page.getByRole('link', { name: 'All projects →' }).click();
   await expect(page).toHaveURL(/#projects$/);
   await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page');
+});
+
+test('LittleGoggles links to its demo and shop, not to its private code', async ({ page }) => {
+  const littlegoggles = card(page, 'LittleGoggles puzzles (demo)');
+  await expect(littlegoggles.getByRole('link')).toHaveCount(2);
+  await expect(littlegoggles.getByRole('link', { name: 'Try it' })).toHaveAttribute('href', '#puzzles');
+  await expect(littlegoggles.getByRole('link', { name: 'Shop' })).toHaveAttribute('href', 'https://www.etsy.com/shop/LittleGoggles');
+  await expect(littlegoggles).toContainText('Code is private');
 });

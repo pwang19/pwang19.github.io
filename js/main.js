@@ -49,17 +49,27 @@ function showBranch() {
 document.querySelector("input[name=branch]").closest("fieldset").addEventListener("change", showBranch);
 showBranch();
 
-// Runtime analyzer demo. Synthetic data only, generated from a fixed seed so
-// every visitor (and every test run) sees the same numbers.
-{
-  const DAYS = 30;
-  let seed = 7;
-  const rand = () => { // mulberry32
+// Shared by the demos: a seeded random generator (mulberry32), so every visitor
+// and every test run sees the same data, and an SVG element builder.
+function makeRand(seed) {
+  return () => {
     seed = seed + 0x6D2B79F5 | 0;
     let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
+}
+function node(tag, attrs, parent) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  parent.append(n);
+  return n;
+}
+
+// Runtime analyzer demo. Synthetic data only, from a fixed seed.
+{
+  const DAYS = 30;
+  const rand = makeRand(7);
   const round = v => Math.round(v * 10) / 10;
   const base = { checkout: 8.2, search: 6.1, accounts: 5.4, payments: 11, notifications: 3.8 };
   const series = {};
@@ -86,14 +96,7 @@ showBranch();
   const title = document.getElementById("chart-title");
   const feedback = document.getElementById("guess-feedback");
   const reveal = document.getElementById("reveal");
-  const NS = "http://www.w3.org/2000/svg";
   const W = 600, H = 240, L = 34, R = 6, T = 10, B = 26, COL = (W - L - R) / DAYS;
-  const node = (tag, attrs, parent) => {
-    const n = document.createElementNS(NS, tag);
-    for (const k in attrs) n.setAttribute(k, attrs[k]);
-    parent.append(n);
-    return n;
-  };
   let suite = "checkout", found = false;
 
   function render(focusDay) {
@@ -162,6 +165,106 @@ showBranch();
   document.querySelector("input[name=suite]").closest("fieldset").addEventListener("change", e => {
     suite = e.target.value;
     feedback.textContent = "";
+    render();
+  });
+  render();
+}
+
+// LittleGoggles maze demo: a port of the maze generator behind the books.
+// Cells are numbered row by row; open[c] holds the directions with no wall.
+{
+  const DIRS = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
+  const OPPOSITE = { N: "S", S: "N", E: "W", W: "E" };
+  const CELL = 40, PAD = 4;
+  const svg = document.getElementById("maze");
+  const stats = document.getElementById("maze-stats");
+  const toggle = document.getElementById("maze-solution");
+  let size = 8, seed = 1;
+
+  // Depth-first search carving: every cell joins the maze exactly once, so
+  // there is exactly one path between any two cells.
+  function build(n, rand) {
+    const open = Array.from({ length: n * n }, () => new Set());
+    const seen = new Set([0]), stack = [0];
+    while (stack.length) {
+      const c = stack.at(-1), x = c % n, y = Math.floor(c / n);
+      const options = Object.entries(DIRS).filter(([, [dx, dy]]) => {
+        const nx = x + dx, ny = y + dy;
+        return nx >= 0 && ny >= 0 && nx < n && ny < n && !seen.has(ny * n + nx);
+      });
+      if (!options.length) { stack.pop(); continue; }
+      const [d, [dx, dy]] = options[Math.floor(rand() * options.length)];
+      const next = (y + dy) * n + x + dx;
+      open[c].add(d);
+      open[next].add(OPPOSITE[d]);
+      seen.add(next);
+      stack.push(next);
+    }
+    return open;
+  }
+  const neighbors = (open, n, c) => [...open[c]].map(d => c + DIRS[d][0] + DIRS[d][1] * n);
+
+  // Breadth-first search from the start: which cells are reachable, and the
+  // shortest (here: only) path to the finish.
+  function solve(open, n) {
+    const prev = new Map([[0, -1]]), queue = [0];
+    for (const c of queue) {
+      for (const nb of neighbors(open, n, c)) if (!prev.has(nb)) { prev.set(nb, c); queue.push(nb); }
+    }
+    const path = [];
+    for (let c = n * n - 1; prev.has(c) && c !== -1; c = prev.get(c)) path.unshift(c);
+    return { reachable: prev.size, path: path[0] === 0 ? path : [] };
+  }
+
+  // A wrong turn is a side branch off the solution path at least 2 cells deep.
+  function wrongTurns(open, n, path) {
+    const onPath = new Set(path);
+    const depth = (c, from) => 1 + Math.max(0, ...neighbors(open, n, c).filter(nb => nb !== from).map(nb => depth(nb, c)));
+    return path.reduce((count, c) =>
+      count + neighbors(open, n, c).filter(nb => !onPath.has(nb) && depth(nb, c) >= 2).length, 0);
+  }
+
+  function render() {
+    const n = size, open = build(n, makeRand(seed * 1000 + n));
+    const { reachable, path } = solve(open, n);
+    const turns = wrongTurns(open, n, path);
+    const side = n * CELL + 2 * PAD, at = i => PAD + i * CELL, mid = i => PAD + (i + 0.5) * CELL;
+
+    // Walls: outer top and left (with the entrance gap), then each cell's east
+    // and south wall where it isn't open (with the exit gap on the last cell).
+    let d = `M${at(1)},${at(0)}H${at(n)}M${at(0)},${at(0)}V${at(n)}`;
+    open.forEach((dirs, c) => {
+      const x = c % n, y = Math.floor(c / n);
+      if (!dirs.has("E") && c !== n * n - 1) d += `M${at(x + 1)},${at(y)}V${at(y + 1)}`;
+      if (!dirs.has("S")) d += `M${at(x)},${at(y + 1)}H${at(x + 1)}`;
+    });
+
+    svg.replaceChildren();
+    svg.setAttribute("viewBox", `0 0 ${side} ${side}`);
+    svg.setAttribute("aria-label", `${n} by ${n} maze from the top-left corner to the bottom-right corner`);
+    svg.dataset.maze = open.map(dirs => [...dirs].sort().join("")).join(",");
+    node("polyline", { class: "solution", points: path.map(c => `${mid(c % n)},${mid(Math.floor(c / n))}`).join(" ") }, svg);
+    node("circle", { class: "start", cx: mid(0), cy: mid(0), r: CELL / 5 }, svg);
+    node("circle", { class: "finish", cx: mid(n - 1), cy: mid(n - 1), r: CELL / 5 }, svg);
+    node("path", { class: "walls", d }, svg);
+
+    stats.textContent = reachable === n * n && path.length
+      ? `${n}×${n} · every cell reachable · one path to the finish · ${path.length - 1} steps · ${turns} wrong turns`
+      : `${n}×${n} · not solvable`;
+  }
+
+  document.getElementById("maze-new").addEventListener("click", () => {
+    seed++;
+    showSolution(false);
+    render();
+  });
+  function showSolution(show) {
+    toggle.setAttribute("aria-pressed", show);
+    svg.classList.toggle("show-solution", show);
+  }
+  toggle.addEventListener("click", () => showSolution(toggle.getAttribute("aria-pressed") !== "true"));
+  document.querySelector("input[name=maze-size]").closest("fieldset").addEventListener("change", e => {
+    size = +e.target.value;
     render();
   });
   render();

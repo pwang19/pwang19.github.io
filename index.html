@@ -129,6 +129,12 @@
         <p class="links"><a href="#analyzer">Try it</a></p>
       </article>
       <article class="card">
+        <h3>LittleGoggles puzzles (demo)</h3>
+        <p>Printable activity books for ages 4–6, made with Claude and 17 small puzzle generators that check every puzzle is solvable. Try the maze generator and see the workflow.</p>
+        <p class="stack">Claude Code · Python · JavaScript · SVG</p>
+        <p class="links"><a href="#puzzles">Try it</a> <a href="https://www.etsy.com/shop/LittleGoggles">Shop</a> <span>Code is private</span></p>
+      </article>
+      <article class="card">
         <h3>This site</h3>
         <p>Static HTML, CSS and JS with no build step, tested nightly on Chromium, WebKit and mobile, including WCAG accessibility scans in light and dark mode.</p>
         <p class="stack">HTML · CSS · Playwright · GitHub Actions</p>
@@ -181,6 +187,48 @@
     </article>
   </section>
 
+  <!-- LITTLEGOGGLES PUZZLES DEMO -->
+  <section id="page-puzzles" data-page="puzzles" hidden>
+    <h1>LittleGoggles puzzles</h1>
+    <p class="lede">I make screen-free activity books for ages 4–6: 4 travel-themed books so far, sold on <a href="https://www.etsy.com/shop/LittleGoggles">Etsy</a>. Claude runs the workflow, and 17 small generators build the puzzles and prove each one can be solved.</p>
+    <p class="note">This page runs a JavaScript port of the maze generator from the books.</p>
+
+    <article class="card maze">
+      <h2>Maze generator</h2>
+      <fieldset class="branches">
+        <legend>Size</legend>
+        <input type="radio" name="maze-size" id="m-6" value="6"><label for="m-6">6×6</label>
+        <input type="radio" name="maze-size" id="m-8" value="8" checked><label for="m-8">8×8</label>
+        <input type="radio" name="maze-size" id="m-10" value="10"><label for="m-10">10×10</label>
+      </fieldset>
+      <div class="btns">
+        <button class="btn primary" id="maze-new">Generate</button>
+        <button class="btn" id="maze-solution" aria-pressed="false">Show solution</button>
+      </div>
+      <svg class="maze-svg" id="maze" role="img"></svg>
+      <p class="feedback" id="maze-stats" aria-live="polite"></p>
+      <h3>How it checks itself</h3>
+      <ul>
+        <li>Depth-first search carves a "perfect" maze: exactly one path between any two cells, so there's exactly one answer.</li>
+        <li>Breadth-first search confirms every cell is reachable and finds the solution for the answer key.</li>
+        <li>It counts wrong turns (dead-end branches at least 2 cells deep) so the difficulty suits the age.</li>
+      </ul>
+    </article>
+
+    <article class="card workflow">
+      <h2>How a book gets made</h2>
+      <ol class="flow">
+        <li><span class="who">Claude</span><strong>Research</strong> Runs keyword and trend scripts to find themes parents search for.</li>
+        <li><span class="who">Claude</span><strong>Theme and page plan</strong> Brainstorms ideas, scores them against my content rules, and writes a 20-page plan.</li>
+        <li><span class="who">Me + scripts</span><strong>Art</strong> I generate line art from Claude's prompts; scripts vectorize it and cut out icons.</li>
+        <li><span class="who">Scripts</span><strong>Puzzles</strong> 17 Python generators make each puzzle and its answer key, checking it's solvable.</li>
+        <li><span class="who">Scripts</span><strong>Layout and QA</strong> A JSON spec per page builds Letter and A4 PDFs, then a checker runs QA.</li>
+        <li><span class="who">Scripts + me</span><strong>Release</strong> Final PDFs and listing images, live on Etsy and as a paperback on Amazon KDP.</li>
+      </ol>
+      <p>Claude follows Markdown workflow files and makes the judgment calls; anything that has to be exact, like a solvable puzzle or a print-ready PDF, is a deterministic Python tool it runs.</p>
+    </article>
+  </section>
+
   <!-- LAB NOTEBOOK -->
   <section id="page-lab" data-page="lab" hidden>
     <h1>Lab notebook</h1>
@@ -224,7 +272,7 @@
         <p class="gutter"><span class="area">Workshop</span> <span class="status">ongoing</span></p>
         <div class="body">
           <h2>LittleGoggles</h2>
-          <p>Screen-free activity books for little adventurers: printable mazes, puzzles and drawing pages for ages 4–6, sold on <a href="https://www.etsy.com/shop/LittleGoggles">my Etsy shop</a>. I generate many of the puzzle pages with small scripts that check each one is solvable.</p>
+          <p>Screen-free activity books for little adventurers: printable mazes, puzzles and drawing pages for ages 4–6, sold on <a href="https://www.etsy.com/shop/LittleGoggles">my Etsy shop</a>. I generate many of the puzzle pages with small scripts that check each one is solvable. <a href="#puzzles">Try the maze generator →</a></p>
         </div>
       </article></li>
       <li><article class="entry">

@@ -138,3 +138,22 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .reveal th[scope="row"], .reveal thead th:first-child { text-align: left; font-family: var(--sans); }
 .reveal thead th { color: var(--muted); }
 .reveal td:last-child { color: var(--accent); }
+
+/* LittleGoggles puzzles demo */
+.maze h2, .workflow h2 { font-size: 17px; margin: 0 0 6px; }
+.maze h3 { margin-top: 18px; }
+.maze .btns { margin-top: 0; }
+.maze-svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 16px auto 8px; }
+.maze-svg .walls { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: square; }
+.maze-svg .solution { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; display: none; }
+.maze-svg.show-solution .solution { display: inline; }
+.maze-svg .start { fill: var(--ok); }
+.maze-svg .finish { fill: var(--accent); }
+.maze .feedback { min-height: 1.6em; color: var(--text); font-family: var(--mono); font-size: 14px; text-align: center; }
+.workflow { margin-top: 12px; }
+.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; }
+.card .flow { padding: 0; }
+.flow li { counter-increment: step; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; color: var(--muted); }
+.flow strong { display: block; color: var(--text); }
+.flow strong::before { content: counter(step) ". "; color: var(--accent); }
+.flow .who { float: right; margin-left: 8px; padding: 1px 8px; border-radius: 99px; font-family: var(--mono); font-size: 12px; background: var(--accent-soft); color: var(--accent); }
