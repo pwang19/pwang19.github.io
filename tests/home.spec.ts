@@ -59,3 +59,8 @@ test('résumé PDF is published', async ({ request }) => {
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toBe('application/pdf');
 });
+
+test('side projects show LittleGoggles then ListApp', async ({ page }) => {
+  const cards = page.locator('#page-home .grid .card h3');
+  await expect(cards).toHaveText(['LittleGoggles', 'ListApp']);
+});
