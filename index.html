@@ -41,33 +41,34 @@
     </div>
 
     <h2>Career pipeline</h2>
-    <ol class="pipeline" id="pipeline">
-      <li class="stage">
-        <span class="dot ok" aria-hidden="true">✓</span>
-        <button aria-expanded="false"><span class="name">Build: BA, Integrative Biology</span><span class="meta">UC Berkeley · 2010–2014</span><span class="chev" aria-hidden="true">›</span></button>
-        <div class="detail">Human Biology focus. Originally wanted to be an optometrist, but decided to pursue a career in tech instead. I took a course in data structures in my last year.</div>
-      </li>
-      <li class="stage">
-        <span class="dot ok" aria-hidden="true">✓</span>
-        <button aria-expanded="false"><span class="name">Test: Senior Associate QA Engineer</span><span class="meta">Workday · 2014–2022</span><span class="chev" aria-hidden="true">›</span></button>
-        <div class="detail"><ul><li>QA for a scrum team of up to 5 developers and 3 PMs on student information systems</li><li>Performance-tested an engagement framework at 10k–50k students</li><li>Co-built an end-to-end multi-campus test tenant</li></ul></div>
-      </li>
-      <li class="stage">
-        <span class="dot ok" aria-hidden="true">✓</span>
-        <button aria-expanded="false"><span class="name">Automate: Senior Associate Automation Engineer</span><span class="meta">Workday · 2022–2024</span><span class="chev" aria-hidden="true">›</span></button>
-        <div class="detail"><ul><li>Migrated tests from a legacy pipeline to 5 pre-commit queue pipelines across 5 product areas</li><li>Wrote the migration guide 2 peer engineers used for their own pipelines</li><li>Cut test setup 70–90% with shared base data, and fixed the teardown bugs that came with it</li></ul></div>
-      </li>
-      <li class="stage">
-        <span class="dot ok" aria-hidden="true">✓</span>
-        <button aria-expanded="false"><span class="name">Observe: Automation Engineer</span><span class="meta">Workday · 2024–2026</span><span class="chev" aria-hidden="true">›</span></button>
-        <div class="detail"><ul><li>Built a pipeline runtime analyzer with Cursor, scaled it to 5,000–8,000 test plans a day, and extended it into an MCP server for Claude and Cursor (<a href="#analyzer">try a mini version</a>)</li><li>My data and reports supported the escalation of an org-wide runtime regression and confirmed the fix</li><li>Co-built a weekly quarantine-tracking job that files release-gating Jira blockers</li></ul></div>
-      </li>
-      <li class="stage">
-        <span class="dot run" aria-hidden="true"></span>
-        <button aria-expanded="false"><span class="name">Deploy: what's next</span><span class="meta">running…</span><span class="chev" aria-hidden="true">›</span></button>
-        <div class="detail">Looking for SDET and developer-tooling roles in Seattle or remote. Currently sharpening Playwright + TypeScript: <a href="https://github.com/pwang19/saucedemo-playwright">saucedemo-playwright</a>.</div>
-      </li>
-    </ol>
+    <fieldset class="run" id="pipeline">
+      <legend>Career stage</legend>
+      <input type="radio" name="stage" id="stage-build" value="build"><label for="stage-build"><span class="dot ok" aria-hidden="true">✓</span><span class="name">Build</span><span class="meta">2010–14</span></label>
+      <input type="radio" name="stage" id="stage-test" value="test"><label for="stage-test"><span class="dot ok" aria-hidden="true">✓</span><span class="name">Test</span><span class="meta">2014–22</span></label>
+      <input type="radio" name="stage" id="stage-automate" value="automate"><label for="stage-automate"><span class="dot ok" aria-hidden="true">✓</span><span class="name">Automate</span><span class="meta">2022–24</span></label>
+      <input type="radio" name="stage" id="stage-observe" value="observe" checked><label for="stage-observe"><span class="dot ok" aria-hidden="true">✓</span><span class="name">Observe</span><span class="meta">2024–26</span></label>
+      <input type="radio" name="stage" id="stage-deploy" value="deploy"><label for="stage-deploy"><span class="dot run" aria-hidden="true"></span><span class="name">Deploy</span><span class="meta">running…</span></label>
+    </fieldset>
+    <div class="stage-panel" data-stage="build" hidden>
+      <h3>BA, Integrative Biology</h3><p class="meta">UC Berkeley · 2010–2014</p>
+      <p>Human Biology focus. Originally wanted to be an optometrist, but decided to pursue a career in tech instead. I took a course in data structures in my last year.</p>
+    </div>
+    <div class="stage-panel" data-stage="test" hidden>
+      <h3>Senior Associate QA Engineer</h3><p class="meta">Workday · 2014–2022</p>
+      <ul><li>QA for a scrum team of up to 5 developers and 3 PMs on student information systems</li><li>Performance-tested an engagement framework at 10k–50k students</li><li>Co-built an end-to-end multi-campus test tenant</li></ul>
+    </div>
+    <div class="stage-panel" data-stage="automate" hidden>
+      <h3>Senior Associate Automation Engineer</h3><p class="meta">Workday · 2022–2024</p>
+      <ul><li>Migrated tests from a legacy pipeline to 5 pre-commit queue pipelines across 5 product areas</li><li>Wrote the migration guide 2 peer engineers used for their own pipelines</li><li>Cut test setup 70–90% with shared base data, and fixed the teardown bugs that came with it</li></ul>
+    </div>
+    <div class="stage-panel" data-stage="observe">
+      <h3>Automation Engineer</h3><p class="meta">Workday · 2024–2026</p>
+      <ul><li>Built a pipeline runtime analyzer with Cursor, scaled it to 5,000–8,000 test plans a day, and extended it into an MCP server for Claude and Cursor (<a href="#analyzer">try a mini version</a>)</li><li>My data and reports supported the escalation of an org-wide runtime regression and confirmed the fix</li><li>Co-built a weekly quarantine-tracking job that files release-gating Jira blockers</li></ul>
+    </div>
+    <div class="stage-panel" data-stage="deploy" hidden>
+      <h3>What's next</h3><p class="meta">running…</p>
+      <p>Looking for SDET and developer-tooling roles in Seattle or remote. Currently sharpening Playwright + TypeScript: <a href="https://github.com/pwang19/saucedemo-playwright">saucedemo-playwright</a>.</p>
+    </div>
 
     <h2>Side projects</h2>
     <div class="grid">
@@ -82,65 +83,95 @@
     <h1>Projects</h1>
     <p class="lede">Things I've built outside work, mostly to solve my own problems.</p>
 
-    <div class="grid projects">
-      <article class="card">
-        <h3>ListApp</h3>
-        <p>I wanted a to-do app where I control which features it has, and I don't need many. So I built my own.</p>
-        <ul>
-          <li>Installable web app that works offline on Mac and iPad</li>
-          <li>Syncs across devices, merging conflicting edits and keeping version history</li>
-          <li>Daily web-push reminders, keyboard-accessible drag and drop</li>
-        </ul>
-        <p class="stack">JavaScript · TypeScript · Supabase · PWA</p>
-        <p class="links"><a href="https://listapp.pwang19.workers.dev">Live</a><a href="https://github.com/pwang19/listapp">Code</a></p>
-      </article>
-      <article class="card">
-        <h3>Places</h3>
-        <p>My friends know all sorts of places to eat or take the kids to play. Places logs those recommendations in one spot instead of on Yelp or someone's Google Sheet, and doubles as a quick guide when visitors are deciding where to go.</p>
-        <ul>
-          <li>Places, star reviews and tags, with sorting and tag filters</li>
-          <li>Access rules enforced in the database with Postgres row-level security</li>
-          <li>Per-user private notes encrypted with AES-256-GCM in an Edge Function</li>
-        </ul>
-        <p class="stack">React · Vite · TypeScript · Supabase</p>
-        <p class="links"><a href="https://github.com/pwang19/places">Code</a><span>App is private to a group of friends</span></p>
-      </article>
-      <article class="card">
-        <h3>VoiceText</h3>
-        <p>I wasn't ready to pay a subscription for a dictation app with more features than I need, so I built my own for macOS. Hold a key, speak, and the text lands in whatever field I'm typing in.</p>
-        <ul>
-          <li>On-device transcription, with spoken punctuation and a custom vocabulary</li>
-          <li>Optional cleanup and voice commands with Claude; only text is sent, never audio</li>
-          <li>Restores the clipboard after pasting and works with any keyboard layout</li>
-        </ul>
-        <p class="stack">Swift · macOS · Speech framework · Claude API</p>
-        <p class="links"><a href="https://github.com/pwang19/voice-to-text">Code</a></p>
-      </article>
-      <article class="card">
-        <h3>saucedemo-playwright</h3>
-        <p>A Playwright test suite for a demo online store, where I'm sharpening Playwright + TypeScript.</p>
-        <p class="stack">Playwright · TypeScript</p>
-        <p class="links"><a href="https://github.com/pwang19/saucedemo-playwright">Code</a></p>
-      </article>
-      <article class="card">
-        <h3>Runtime analyzer (demo)</h3>
-        <p>A playable mini version of a test-runtime analyzer I built at work: find the test suite that got slower. Synthetic data only.</p>
-        <p class="stack">JavaScript · SVG</p>
-        <p class="links"><a href="#analyzer">Try it</a></p>
-      </article>
-      <article class="card">
-        <h3>LittleGoggles puzzles (demo)</h3>
-        <p>Printable activity books for ages 4–6, made with Claude and 17 small puzzle generators that check every puzzle is solvable. Try the maze generator and see the workflow.</p>
-        <p class="stack">Claude Code · Python · JavaScript · SVG</p>
-        <p class="links"><a href="#puzzles">Try it</a> <a href="https://www.etsy.com/shop/LittleGoggles">Shop</a> <span>Code is private</span></p>
-      </article>
-      <article class="card">
-        <h3>This site</h3>
-        <p>Static HTML, CSS and JS with no build step, tested nightly on Chromium, WebKit and mobile, including WCAG accessibility scans in light and dark mode.</p>
-        <p class="stack">HTML · CSS · Playwright · GitHub Actions</p>
-        <p class="links"><a href="https://github.com/pwang19/pwang19.github.io">Code</a></p>
-      </article>
-    </div>
+    <h2 class="group">Apps</h2>
+    <ol class="log">
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Web app</span> <span class="status">Mac · iPad</span></p>
+        <div class="body">
+          <h3>ListApp</h3>
+          <p>I wanted a to-do app where I control which features it has, and I don't need many. So I built my own.</p>
+          <ul>
+            <li>Installable web app that works offline on Mac and iPad</li>
+            <li>Syncs across devices, merging conflicting edits and keeping version history</li>
+            <li>Daily web-push reminders, keyboard-accessible drag and drop</li>
+          </ul>
+          <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>TypeScript</li><li>Supabase</li><li>PWA</li></ul>
+          <p class="links"><a href="https://listapp.pwang19.workers.dev">Live</a><a href="https://github.com/pwang19/listapp">Code</a></p>
+        </div>
+      </article></li>
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Web app</span> <span class="status">Private group</span></p>
+        <div class="body">
+          <h3>Places</h3>
+          <p>My friends know all sorts of places to eat or take the kids to play. Places logs those recommendations in one spot instead of on Yelp or someone's Google Sheet, and doubles as a quick guide when visitors are deciding where to go.</p>
+          <ul>
+            <li>Places, star reviews and tags, with sorting and tag filters</li>
+            <li>Access rules enforced in the database with Postgres row-level security</li>
+            <li>Per-user private notes encrypted with AES-256-GCM in an Edge Function</li>
+          </ul>
+          <ul class="tags" aria-label="Built with"><li>React</li><li>Vite</li><li>TypeScript</li><li>Supabase</li></ul>
+          <p class="links"><a href="https://github.com/pwang19/places">Code</a><span>App is private to a group of friends</span></p>
+        </div>
+      </article></li>
+      <li><article class="entry">
+        <p class="gutter"><span class="area">macOS app</span> <span class="status">Dictation</span></p>
+        <div class="body">
+          <h3>VoiceText</h3>
+          <p>I wasn't ready to pay a subscription for a dictation app with more features than I need, so I built my own for macOS. Hold a key, speak, and the text lands in whatever field I'm typing in.</p>
+          <ul>
+            <li>On-device transcription, with spoken punctuation and a custom vocabulary</li>
+            <li>Optional cleanup and voice commands with Claude; only text is sent, never audio</li>
+            <li>Restores the clipboard after pasting and works with any keyboard layout</li>
+          </ul>
+          <ul class="tags" aria-label="Built with"><li>Swift</li><li>macOS</li><li>Speech framework</li><li>Claude API</li></ul>
+          <p class="links"><a href="https://github.com/pwang19/voice-to-text">Code</a></p>
+        </div>
+      </article></li>
+    </ol>
+
+    <h2 class="group">Demos</h2>
+    <ol class="log">
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Demo</span> <span class="status">In browser</span></p>
+        <div class="body">
+          <h3>Runtime analyzer (demo)</h3>
+          <p>A playable mini version of a test-runtime analyzer I built at work: find the test suite that got slower. Synthetic data only.</p>
+          <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>SVG</li></ul>
+          <p class="links"><a href="#analyzer">Try it</a></p>
+        </div>
+      </article></li>
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Demo</span> <span class="status">In browser</span></p>
+        <div class="body">
+          <h3>LittleGoggles puzzles (demo)</h3>
+          <p>Printable activity books for ages 4–6, made with Claude and 17 small puzzle generators that check every puzzle is solvable. Try the maze generator and see the workflow.</p>
+          <ul class="tags" aria-label="Built with"><li>Claude Code</li><li>Python</li><li>JavaScript</li><li>SVG</li></ul>
+          <p class="links"><a href="#puzzles">Try it</a><a href="https://www.etsy.com/shop/LittleGoggles">Shop</a><span>Code is private</span></p>
+        </div>
+      </article></li>
+    </ol>
+
+    <h2 class="group">Also</h2>
+    <ol class="log">
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Test suite</span></p>
+        <div class="body">
+          <h3>saucedemo-playwright</h3>
+          <p>A Playwright test suite for a demo online store, where I'm sharpening Playwright + TypeScript.</p>
+          <ul class="tags" aria-label="Built with"><li>Playwright</li><li>TypeScript</li></ul>
+          <p class="links"><a href="https://github.com/pwang19/saucedemo-playwright">Code</a></p>
+        </div>
+      </article></li>
+      <li><article class="entry">
+        <p class="gutter"><span class="area">Website</span></p>
+        <div class="body">
+          <h3>This site</h3>
+          <p>Static HTML, CSS and JS with no build step, tested nightly on Chromium, WebKit and mobile, including WCAG accessibility scans in light and dark mode.</p>
+          <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>Playwright</li><li>GitHub Actions</li></ul>
+          <p class="links"><a href="https://github.com/pwang19/pwang19.github.io">Code</a></p>
+        </div>
+      </article></li>
+    </ol>
   </section>
 
   <!-- RUNTIME ANALYZER DEMO -->
@@ -276,7 +307,7 @@
         </div>
       </article></li>
       <li><article class="entry">
-        <p class="gutter"><span class="area">Outdoors</span> <span class="status">completed Aug 20, 2025</span></p>
+        <p class="gutter"><span class="area">Outdoors</span> <span class="status done">completed Aug 20, 2025</span></p>
         <div class="body">
           <h2>The Enchantments in a day</h2>
           <p>About 22 miles round trip through <a href="https://www.wta.org/go-hiking/hikes/enchantment-lakes">the Enchantments</a>, done in a single day with friends.</p>

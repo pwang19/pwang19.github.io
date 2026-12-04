@@ -17,11 +17,9 @@ function route() {
 addEventListener("hashchange", route);
 route();
 
-// Expandable pipeline stages (CSS shows the detail when aria-expanded="true")
-document.querySelectorAll(".stage button").forEach(btn => {
-  btn.addEventListener("click", () => {
-    btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") !== "true");
-  });
+// Career pipeline: show the panel for the checked stage
+document.getElementById("pipeline").addEventListener("change", e => {
+  document.querySelectorAll(".stage-panel").forEach(p => { p.hidden = p.dataset.stage !== e.target.value; });
 });
 
 // Chili crisp branches: what each variation changes from the original

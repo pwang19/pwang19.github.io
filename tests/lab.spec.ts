@@ -48,7 +48,7 @@ test('every entry shows its area and status', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
     'Chili crisp', 'The dinner table', '3D printing', 'LittleGoggles', 'The Enchantments in a day',
   ]);
-  await expect(page.locator('.entry .area')).toHaveText(['Kitchen', 'Kitchen', 'Workshop', 'Workshop', 'Outdoors']);
+  await expect(page.locator('#page-lab .entry .area')).toHaveText(['Kitchen', 'Kitchen', 'Workshop', 'Workshop', 'Outdoors']);
 
   const hike = page.getByRole('article').filter({ hasText: 'The Enchantments in a day' });
   await expect(hike.locator('.status')).toHaveText('completed Aug 20, 2025');

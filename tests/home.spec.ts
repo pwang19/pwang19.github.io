@@ -23,28 +23,27 @@ test('shows the headline and primary links', async ({ page }) => {
   );
 });
 
-test('pipeline stage expands and collapses on click', async ({ page }) => {
-  const stage = page.getByRole('button', { name: /Automate: Senior Associate Automation Engineer/ });
-  const detail = page.getByText('Wrote the migration guide 2 peer engineers used');
+test('career pipeline opens on the latest role and switches stages on click', async ({ page }) => {
+  const observe = page.getByRole('radio', { name: /Observe/ });
+  const automate = page.getByRole('radio', { name: /Automate/ });
+  const latest = page.getByText('Co-built a weekly quarantine-tracking job');
+  const older = page.getByText('Wrote the migration guide 2 peer engineers used');
 
-  await expect(stage).toHaveAttribute('aria-expanded', 'false');
-  await expect(detail).toBeHidden();
+  await expect(observe).toBeChecked();
+  await expect(latest).toBeVisible();
+  await expect(older).toBeHidden();
 
-  await stage.click();
-  await expect(stage).toHaveAttribute('aria-expanded', 'true');
-  await expect(detail).toBeVisible();
-
-  await stage.click();
-  await expect(stage).toHaveAttribute('aria-expanded', 'false');
-  await expect(detail).toBeHidden();
+  await page.locator('label[for="stage-automate"]').click();
+  await expect(automate).toBeChecked();
+  await expect(older).toBeVisible();
+  await expect(latest).toBeHidden();
 });
 
-test('pipeline stage opens from the keyboard', async ({ page, isMobile }) => {
+test('career pipeline stages switch from the keyboard', async ({ page, isMobile }) => {
   test.skip(isMobile, 'no hardware keyboard on mobile');
-  const stage = page.getByRole('button', { name: /Deploy: what's next/ });
-  await stage.focus();
-  await page.keyboard.press('Enter');
-  await expect(stage).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('radio', { name: /Observe/ }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: /Deploy/ })).toBeChecked();
   await expect(page.getByRole('link', { name: 'saucedemo-playwright' })).toBeVisible();
 });
 

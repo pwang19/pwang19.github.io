@@ -9,13 +9,14 @@ const card = (page: import('@playwright/test').Page, name: string) =>
 
 test('lists each project', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Apps', 'Demos', 'Also']);
   await expect(page.getByRole('heading', { level: 3 })).toHaveText([
     'ListApp',
     'Places',
     'VoiceText',
-    'saucedemo-playwright',
     'Runtime analyzer (demo)',
     'LittleGoggles puzzles (demo)',
+    'saucedemo-playwright',
     'This site',
   ]);
 });
